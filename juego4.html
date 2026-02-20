@@ -1,0 +1,3062 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechLearn - Aprende Tecnología</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4361ee;
+            --secondary-color: #3a0ca3;
+            --accent-color: #4cc9f0;
+            --warning-color: #f72585;
+            --success-color: #2ecc71;
+            --level-color: #ff9e00;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --gray-color: #6c757d;
+            --menu-bg: #1a1a2e;
+            --base-font-size: 16px;
+            --scale-factor: 1;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-size: calc(var(--base-font-size) * var(--scale-factor));
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: var(--light-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            transition: all 0.3s ease;
+            font-size: calc(1em * var(--scale-factor));
+        }
+
+        /* ALTO CONTRASTE MEJORADO */
+        .high-contrast {
+            --primary-color: #FF0000;
+            --secondary-color: #0000FF;
+            --accent-color: #FFFF00;
+            --warning-color: #FF00FF;
+            --success-color: #00FF00;
+            --level-color: #FFA500;
+            --light-color: #FFFFFF;
+            --dark-color: #000000;
+            --gray-color: #808080;
+            --menu-bg: #000000;
+            
+            background: linear-gradient(135deg, #000000 0%, #000033 100%) !important;
+            filter: contrast(1.8) brightness(1.2);
+        }
+
+        .high-contrast .game-card {
+            background-color: #000000 !important;
+            border: 3px solid var(--accent-color) !important;
+            box-shadow: 0 0 20px var(--accent-color) !important;
+        }
+
+        .high-contrast .game-content {
+            background-color: #000000 !important;
+            border: 3px solid var(--primary-color) !important;
+        }
+
+        .high-contrast .key-to-press {
+            background-color: #000000 !important;
+            color: var(--accent-color) !important;
+            border: 5px solid var(--accent-color) !important;
+            box-shadow: 0 0 30px var(--accent-color) !important;
+            text-shadow: 0 0 10px var(--accent-color) !important;
+        }
+
+        /* Contenedor principal */
+        .app-container {
+            width: 100%;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Menú principal */
+        .main-menu {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: calc(40px * var(--scale-factor)) calc(10px * var(--scale-factor));
+            text-align: center;
+        }
+
+        .header {
+            margin-bottom: calc(40px * var(--scale-factor));
+        }
+
+        .platform-title {
+            font-size: calc(3.2rem * var(--scale-factor));
+            margin-bottom: calc(15px * var(--scale-factor));
+            color: var(--accent-color);
+            text-shadow: 0 5px 15px rgba(76, 201, 240, 0.3);
+        }
+
+        .platform-subtitle {
+            font-size: calc(1.3rem * var(--scale-factor));
+            color: var(--light-color);
+            opacity: 0.8;
+            max-width: 800px;
+            margin: 0 auto calc(30px * var(--scale-factor));
+        }
+
+        .user-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: calc(15px * var(--scale-factor));
+            padding: calc(20px * var(--scale-factor));
+            margin-bottom: calc(30px * var(--scale-factor));
+            flex-wrap: wrap;
+            gap: calc(15px * var(--scale-factor));
+        }
+
+        .user-stats {
+            display: flex;
+            gap: calc(25px * var(--scale-factor));
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: calc(2rem * var(--scale-factor));
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+
+        .stat-label {
+            font-size: calc(0.9rem * var(--scale-factor));
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: calc(30px * var(--scale-factor));
+            margin-bottom: calc(50px * var(--scale-factor));
+        }
+
+        .game-card {
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: calc(20px * var(--scale-factor));
+            padding: calc(30px * var(--scale-factor));
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .game-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            border-color: var(--accent-color);
+        }
+
+        .game-card:hover .game-icon {
+            transform: scale(1.8);
+        }
+
+        .game-icon {
+            font-size: calc(4rem * var(--scale-factor));
+            margin-bottom: calc(25px * var(--scale-factor));
+            color: var(--accent-color);
+            display: inline-block;
+            transform: scale(1.5);
+            transition: transform 0.3s ease;
+        }
+
+
+
+        .game-title {
+            font-size: calc(2rem * var(--scale-factor));
+            margin-bottom: calc(15px * var(--scale-factor));
+            color: white;
+        }
+
+        .game-description {
+            font-size: calc(1.1rem * var(--scale-factor));
+            margin-bottom: calc(25px * var(--scale-factor));
+            color: rgba(255, 255, 255, 0.8);
+            flex-grow: 1;
+        }
+
+        .game-levels {
+            display: flex;
+            justify-content: center;
+            gap: calc(8px * var(--scale-factor));
+            margin-bottom: calc(25px * var(--scale-factor));
+            flex-wrap: wrap;
+        }
+
+        .level-dot {
+            width: calc(16px * var(--scale-factor));
+            height: calc(16px * var(--scale-factor));
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.2);
+            transition: all 0.3s;
+        }
+
+        .level-dot.completed {
+            background-color: var(--success-color);
+        }
+
+        .level-dot.current {
+            background-color: var(--accent-color);
+            transform: scale(1.2);
+            box-shadow: 0 0 10px var(--accent-color);
+        }
+
+        .play-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: calc(15px * var(--scale-factor)) calc(30px * var(--scale-factor));
+            border-radius: calc(10px * var(--scale-factor));
+            font-size: calc(1.2rem * var(--scale-factor));
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: calc(10px * var(--scale-factor));
+            margin-top: auto;
+        }
+
+        .play-btn:hover {
+            background-color: var(--secondary-color);
+            transform: scale(1.05);
+        }
+
+        .play-btn.locked {
+            background-color: var(--gray-color);
+            cursor: not-allowed;
+        }
+
+        .play-btn.locked:hover {
+            transform: none;
+            background-color: var(--gray-color);
+        }
+
+        /* Panel de accesibilidad */
+        .game-accessibility-panel {
+            background-color: rgba(33, 37, 41, 0.2);
+            padding: calc(25px * var(--scale-factor));
+            border-radius: calc(15px * var(--scale-factor));
+            margin-top: calc(30px * var(--scale-factor));
+            border: 2px solid var(--accent-color);
+        }
+
+        .accessibility-title {
+            color: var(--accent-color);
+            margin-bottom: calc(20px * var(--scale-factor));
+            text-align: center;
+            font-size: calc(1.5rem * var(--scale-factor));
+        }
+
+        .accessibility-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: calc(25px * var(--scale-factor));
+            justify-content: center;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: calc(10px * var(--scale-factor));
+        }
+
+        .control-group label {
+            font-weight: bold;
+            color: var(--light-color);
+            font-size: calc(1rem * var(--scale-factor));
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: calc(60px * var(--scale-factor));
+            height: calc(34px * var(--scale-factor));
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: calc(34px * var(--scale-factor));
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: calc(26px * var(--scale-factor));
+            width: calc(26px * var(--scale-factor));
+            left: calc(4px * var(--scale-factor));
+            bottom: calc(4px * var(--scale-factor));
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--accent-color);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(calc(26px * var(--scale-factor)));
+        }
+
+        .range-control {
+            width: calc(180px * var(--scale-factor));
+            height: calc(30px * var(--scale-factor));
+        }
+
+        /* Botón de reinicio */
+        .reset-data-btn {
+            background-color: var(--warning-color);
+            color: white;
+            border: none;
+            padding: calc(12px * var(--scale-factor)) calc(24px * var(--scale-factor));
+            border-radius: calc(10px * var(--scale-factor));
+            font-size: calc(1rem * var(--scale-factor));
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: calc(8px * var(--scale-factor));
+            margin-top: calc(20px * var(--scale-factor));
+        }
+
+        .reset-data-btn:hover {
+            background-color: #d11465;
+            transform: scale(1.05);
+        }
+
+        /* Contenedor de juego */
+        .game-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: calc(30px * var(--scale-factor)) calc(10px * var(--scale-factor));
+            display: none;
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: calc(30px * var(--scale-factor));
+            flex-wrap: wrap;
+            gap: calc(20px * var(--scale-factor));
+        }
+
+        .game-header h1 {
+            font-size: calc(2.5rem * var(--scale-factor));
+            color: var(--accent-color);
+        }
+
+        .game-progress {
+            display: flex;
+            align-items: center;
+            gap: calc(15px * var(--scale-factor));
+            flex-wrap: wrap;
+        }
+
+        .level-badge {
+            background-color: var(--level-color);
+            color: white;
+            padding: calc(8px * var(--scale-factor)) calc(15px * var(--scale-factor));
+            border-radius: calc(20px * var(--scale-factor));
+            font-weight: bold;
+            font-size: calc(1.1rem * var(--scale-factor));
+        }
+
+        .back-btn {
+            background-color: var(--gray-color);
+            color: white;
+            border: none;
+            padding: calc(12px * var(--scale-factor)) calc(25px * var(--scale-factor));
+            border-radius: calc(10px * var(--scale-factor));
+            font-size: calc(1.1rem * var(--scale-factor));
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: calc(8px * var(--scale-factor));
+        }
+
+        .back-btn:hover {
+            background-color: #5a6268;
+        }
+
+        /* Botón selector de niveles */
+        .level-selector-btn {
+            background-color: var(--level-color);
+            color: white;
+            border: none;
+            padding: calc(10px * var(--scale-factor)) calc(20px * var(--scale-factor));
+            border-radius: calc(10px * var(--scale-factor));
+            font-size: calc(1rem * var(--scale-factor));
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: calc(8px * var(--scale-factor));
+        }
+
+        .level-selector-btn:hover {
+            background-color: #e68a00;
+        }
+
+        /* Panel de selección de niveles */
+        .level-selector-panel {
+            background-color: rgba(33, 37, 41, 0.9);
+            border-radius: calc(15px * var(--scale-factor));
+            padding: calc(25px * var(--scale-factor));
+            margin: calc(20px * var(--scale-factor)) 0;
+            display: none;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .level-selector-title {
+            color: var(--accent-color);
+            margin-bottom: calc(20px * var(--scale-factor));
+            text-align: center;
+            font-size: calc(1.5rem * var(--scale-factor));
+        }
+
+        .levels-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+            gap: calc(15px * var(--scale-factor));
+            justify-content: center;
+        }
+
+        .level-option {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: calc(10px * var(--scale-factor));
+            padding: calc(15px * var(--scale-factor));
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            font-size: calc(1.2rem * var(--scale-factor));
+            font-weight: bold;
+            min-height: calc(60px * var(--scale-factor));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .level-option:hover {
+            transform: scale(1.05);
+            border-color: var(--accent-color);
+        }
+
+        .level-option.completed {
+            background-color: rgba(46, 204, 113, 0.2);
+            border-color: var(--success-color);
+        }
+
+        .level-option.current {
+            background-color: rgba(76, 201, 240, 0.2);
+            border-color: var(--accent-color);
+            box-shadow: 0 0 10px rgba(76, 201, 240, 0.5);
+        }
+
+        .level-option.locked {
+            background-color: rgba(108, 117, 125, 0.2);
+            color: rgba(255, 255, 255, 0.3);
+            cursor: not-allowed;
+        }
+
+        .level-option.locked:hover {
+            transform: none;
+            border-color: transparent;
+        }
+
+        /* Estilos comunes para juegos */
+        .game-content {
+            background-color: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: calc(20px * var(--scale-factor));
+            padding: calc(40px * var(--scale-factor));
+            margin-bottom: calc(30px * var(--scale-factor));
+        }
+
+        /* Mensajes */
+        .message {
+            padding: calc(20px * var(--scale-factor));
+            border-radius: calc(10px * var(--scale-factor));
+            margin: calc(20px * var(--scale-factor)) 0;
+            font-size: calc(1.2rem * var(--scale-factor));
+            text-align: center;
+        }
+
+        .message.success {
+            background-color: rgba(46, 204, 113, 0.2);
+            border: 2px solid var(--success-color);
+            color: var(--success-color);
+        }
+
+        .message.error {
+            background-color: rgba(247, 37, 133, 0.2);
+            border: 2px solid var(--warning-color);
+            color: var(--warning-color);
+        }
+
+        .message.info {
+            background-color: rgba(67, 97, 238, 0.2);
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        /* Botones generales */
+        .btn {
+            padding: calc(15px * var(--scale-factor)) calc(25px * var(--scale-factor));
+            border: none;
+            border-radius: calc(10px * var(--scale-factor));
+            font-size: calc(1.1rem * var(--scale-factor));
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: calc(8px * var(--scale-factor));
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-secondary {
+            background-color: var(--gray-color);
+            color: white;
+        }
+
+        .btn-success {
+            background-color: var(--success-color);
+            color: white;
+        }
+
+        .btn-warning {
+            background-color: var(--warning-color);
+            color: white;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border-radius: calc(20px * var(--scale-factor));
+            padding: calc(30px * var(--scale-factor));
+            max-width: 500px;
+            width: 90%;
+            border: 2px solid var(--accent-color);
+        }
+
+        .modal-title {
+            color: var(--accent-color);
+            margin-bottom: calc(20px * var(--scale-factor));
+            text-align: center;
+            font-size: calc(1.8rem * var(--scale-factor));
+        }
+
+        .modal-message {
+            margin-bottom: calc(30px * var(--scale-factor));
+            text-align: center;
+            font-size: calc(1.2rem * var(--scale-factor));
+        }
+
+        .modal-buttons {
+            display: flex;
+            justify-content: center;
+            gap: calc(20px * var(--scale-factor));
+        }
+
+        /* ==================== ESTILOS ESPECÍFICOS PARA JUEGOS ==================== */
+        /* Estilos para el juego de ensamblaje de PC */
+        #pcBuildGame .game-instruction {
+            font-size: calc(1.8rem * var(--scale-factor));
+            text-align: center;
+            margin-bottom: calc(40px * var(--scale-factor));
+            color: var(--accent-color);
+            min-height: calc(80px * var(--scale-factor));
+        }
+
+        #pcBuildGame .workspace {
+            background-color: #333;
+            border-radius: calc(15px * var(--scale-factor));
+            padding: calc(30px * var(--scale-factor));
+            margin-bottom: calc(30px * var(--scale-factor));
+            min-height: calc(500px * var(--scale-factor));
+            position: relative;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            flex-direction: column;
+        }
+
+        #pcBuildGame .assembly-area {
+            flex: 1;
+            border: 2px dashed rgba(255, 255, 255, 0.3);
+            border-radius: calc(10px * var(--scale-factor));
+            margin-bottom: calc(20px * var(--scale-factor));
+            position: relative;
+            min-height: calc(350px * var(--scale-factor));
+            background-color: rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: calc(20px * var(--scale-factor));
+            padding: 20px;
+        }
+
+        #pcBuildGame .pc-component {
+            position: relative;
+            background-color: rgba(67, 97, 238, 0.7);
+            border-radius: calc(8px * var(--scale-factor));
+            padding: calc(15px * var(--scale-factor));
+            cursor: move;
+            text-align: center;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            user-select: none;
+            z-index: 10;
+            width: calc(150px * var(--scale-factor));
+            height: calc(150px * var(--scale-factor));
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #pcBuildGame .pc-component.placed {
+            background-color: rgba(46, 204, 113, 0.7);
+            cursor: default;
+        }
+
+        #pcBuildGame .component-slot {
+            position: relative;
+            border: 3px dashed rgba(255, 255, 255, 0.3);
+            border-radius: calc(8px * var(--scale-factor));
+            padding: calc(10px * var(--scale-factor));
+            background-color: rgba(255, 255, 255, 0.1);
+            text-align: center;
+            z-index: 5;
+            min-width: calc(150px * var(--scale-factor));
+            min-height: calc(150px * var(--scale-factor));
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: 10px;
+        }
+
+        #pcBuildGame .slot-label {
+            font-size: calc(0.9rem * var(--scale-factor));
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: calc(10px * var(--scale-factor));
+            font-weight: bold;
+        }
+
+        #pcBuildGame .components-panel {
+            display: flex;
+            flex-wrap: wrap;
+            gap: calc(15px * var(--scale-factor));
+            justify-content: center;
+            padding: calc(15px * var(--scale-factor));
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: calc(10px * var(--scale-factor));
+            min-height: calc(120px * var(--scale-factor));
+        }
+
+        #pcBuildGame .component-item {
+            background-color: rgba(67, 97, 238, 0.3);
+            border-radius: calc(8px * var(--scale-factor));
+            padding: calc(12px * var(--scale-factor));
+            cursor: grab;
+            text-align: center;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            width: calc(130px * var(--scale-factor));
+            height: calc(130px * var(--scale-factor));
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #pcBuildGame .component-item.used {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        #pcBuildGame .component-item:hover {
+            transform: scale(1.05);
+            border-color: var(--accent-color);
+            box-shadow: 0 0 15px rgba(76, 201, 240, 0.5);
+        }
+
+        #pcBuildGame .component-slot.drag-over {
+            border-color: var(--accent-color);
+            background-color: rgba(76, 201, 240, 0.1);
+        }
+
+        /* Estilo para imágenes de componentes */
+        .component-image {
+            width: calc(80px * var(--scale-factor));
+            height: calc(80px * var(--scale-factor));
+            object-fit: contain;
+            margin-bottom: calc(10px * var(--scale-factor));
+            border-radius: calc(5px * var(--scale-factor));
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: calc(5px * var(--scale-factor));
+        }
+
+        #pcBuildGame .controls {
+            display: flex;
+            justify-content: center;
+            gap: calc(20px * var(--scale-factor));
+            margin-top: calc(30px * var(--scale-factor));
+            flex-wrap: wrap;
+        }
+
+        /* Estilos para PC armada */
+        .pc-assembled {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: calc(20px * var(--scale-factor));
+            margin: calc(30px * var(--scale-factor)) 0;
+        }
+
+        .pc-part {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: calc(10px * var(--scale-factor));
+            padding: calc(15px * var(--scale-factor));
+            text-align: center;
+            width: calc(180px * var(--scale-factor));
+        }
+
+        /* ==================== ESTILOS ESPECÍFICOS PARA EL JUEGO DE TECLADO ==================== */
+        #keyboardGame .instruction {
+            font-size: calc(1.6rem * var(--scale-factor));
+            text-align: center;
+            margin-bottom: calc(20px * var(--scale-factor));
+            color: var(--accent-color);
+            min-height: calc(60px * var(--scale-factor));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        #keyboardGame .keyboard-display {
+            background-color: rgba(0, 0, 0, 0.3);
+            border-radius: calc(15px * var(--scale-factor));
+            padding: calc(20px * var(--scale-factor));
+            margin-bottom: calc(15px * var(--scale-factor));
+            text-align: center;
+            min-height: calc(220px * var(--scale-factor));
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border: 3px solid rgba(255, 255, 255, 0.1);
+        }
+
+        #keyboardGame .key-to-press {
+            font-size: calc(3.5rem * var(--scale-factor));
+            font-weight: bold;
+            color: var(--accent-color);
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: calc(20px * var(--scale-factor)) calc(40px * var(--scale-factor));
+            border-radius: calc(20px * var(--scale-factor));
+            margin-bottom: calc(15px * var(--scale-factor));
+            border: 5px solid var(--accent-color);
+            box-shadow: 0 0 30px rgba(76, 201, 240, 0.7);
+            min-width: calc(250px * var(--scale-factor));
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            word-break: break-word;
+            line-height: 1.2;
+        }
+
+        #keyboardGame .key-combination {
+            font-size: calc(1.8rem * var(--scale-factor));
+            color: var(--light-color);
+            margin-top: calc(10px * var(--scale-factor));
+            padding: calc(10px * var(--scale-factor)) calc(20px * var(--scale-factor));
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: calc(10px * var(--scale-factor));
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            word-break: break-word;
+        }
+
+        #keyboardGame .key-info {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: calc(12px * var(--scale-factor));
+            padding: calc(18px * var(--scale-factor));
+            margin: calc(15px * var(--scale-factor)) 0;
+            border-left: 4px solid var(--accent-color);
+        }
+
+        #keyboardGame .key-info h3 {
+            font-size: calc(1.4rem * var(--scale-factor));
+            color: var(--accent-color);
+            margin-bottom: calc(10px * var(--scale-factor));
+            word-break: break-word;
+        }
+
+        #keyboardGame .key-info p {
+            font-size: calc(1.1rem * var(--scale-factor));
+            line-height: 1.5;
+            word-break: break-word;
+        }
+
+        .key-progress {
+            font-size: calc(1.1rem * var(--scale-factor));
+            color: rgba(255, 255, 255, 0.8);
+            margin-top: calc(10px * var(--scale-factor));
+            padding: calc(8px * var(--scale-factor)) calc(15px * var(--scale-factor));
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: calc(8px * var(--scale-factor));
+            display: inline-block;
+        }
+
+        #keyboardGame .keyboard-display > p {
+            font-size: calc(1rem * var(--scale-factor));
+            margin-top: calc(10px * var(--scale-factor));
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        #keyboardGame .controls {
+            margin-top: calc(15px * var(--scale-factor));
+            display: flex;
+            justify-content: center;
+            gap: calc(15px * var(--scale-factor));
+            flex-wrap: wrap;
+        }
+
+        #keyboardGame .btn {
+            padding: calc(12px * var(--scale-factor)) calc(20px * var(--scale-factor));
+            font-size: calc(1rem * var(--scale-factor));
+        }
+
+        #keyboardGame #keyboardMessage {
+            margin: calc(10px * var(--scale-factor)) 0;
+            padding: calc(12px * var(--scale-factor));
+            font-size: calc(1rem * var(--scale-factor));
+        }
+
+        /* Estilos para el juego de componentes (MODIFICADO: SIN NOMBRES) */
+        #pcComponentsGame .question {
+            font-size: calc(1.8rem * var(--scale-factor));
+            text-align: center;
+            margin-bottom: calc(40px * var(--scale-factor));
+            color: var(--accent-color);
+            min-height: calc(80px * var(--scale-factor));
+        }
+
+        #pcComponentsGame .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: calc(25px * var(--scale-factor));
+            margin-bottom: calc(40px * var(--scale-factor));
+        }
+
+        #pcComponentsGame .option {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: calc(15px * var(--scale-factor));
+            padding: calc(20px * var(--scale-factor));
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 3px solid transparent;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 250px;
+        }
+
+        #pcComponentsGame .option:hover {
+            transform: scale(1.05);
+            border-color: var(--accent-color);
+            box-shadow: 0 0 20px rgba(76, 201, 240, 0.3);
+        }
+
+        #pcComponentsGame .option.correct {
+            border-color: var(--success-color);
+            background-color: rgba(46, 204, 113, 0.1);
+        }
+
+        #pcComponentsGame .option.incorrect {
+            border-color: var(--warning-color);
+            background-color: rgba(247, 37, 133, 0.1);
+        }
+
+        #pcComponentsGame .option-image {
+            width: calc(180px * var(--scale-factor));
+            height: calc(180px * var(--scale-factor));
+            object-fit: contain;
+            margin-bottom: calc(10px * var(--scale-factor));
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: calc(10px * var(--scale-factor));
+            padding: calc(10px * var(--scale-factor));
+        }
+
+        /* ==================== ANIMACIONES ==================== */
+        
+        /* Animación de confeti */
+        .confetti-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+            display: none;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 20px;
+            background-color: var(--accent-color);
+            top: -20px;
+            animation: fall linear forwards;
+        }
+
+        .confetti:nth-child(2n) {
+            background-color: var(--success-color);
+        }
+
+        .confetti:nth-child(3n) {
+            background-color: var(--warning-color);
+        }
+
+        .confetti:nth-child(4n) {
+            background-color: var(--primary-color);
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        /* Animación de felicitaciones */
+        .celebration-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 998;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .celebration-content {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            border: 5px solid var(--accent-color);
+            box-shadow: 0 0 50px rgba(76, 201, 240, 0.8);
+            animation: pulse 1.5s infinite alternate;
+        }
+
+        .celebration-title {
+            font-size: 2.5rem;
+            color: white;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .celebration-message {
+            font-size: 1.3rem;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .celebration-icon {
+            font-size: 4rem;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+            animation: bounce 1s infinite alternate;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes pulse {
+            from { transform: scale(0.95); }
+            to { transform: scale(1.05); }
+        }
+
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-20px); }
+        }
+
+        /* Animación para transición entre niveles */
+        .level-transition {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--dark-color);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 997;
+            animation: slideIn 0.5s ease;
+        }
+
+        .level-transition-content {
+            text-align: center;
+            color: white;
+        }
+
+        .level-transition-title {
+            font-size: 3rem;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+            animation: zoomIn 1s infinite alternate;
+        }
+
+        .level-transition-message {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-100%); }
+            to { transform: translateY(0); }
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(1); }
+            to { transform: scale(1.2); }
+        }
+
+        /* Clase para ocultar elementos */
+        .hidden {
+            display: none !important;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .games-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .game-content {
+                padding: calc(20px * var(--scale-factor));
+            }
+            
+            .levels-grid {
+                grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+            }
+            
+            /* Ajustes para móviles */
+            #keyboardGame .key-to-press {
+                font-size: calc(2.5rem * var(--scale-factor));
+                padding: calc(15px * var(--scale-factor)) calc(30px * var(--scale-factor));
+                min-width: calc(180px * var(--scale-factor));
+            }
+            
+            #keyboardGame .instruction {
+                font-size: calc(1.3rem * var(--scale-factor));
+            }
+            
+            .platform-title {
+                font-size: calc(2.5rem * var(--scale-factor));
+            }
+            
+            .game-header h1 {
+                font-size: calc(2rem * var(--scale-factor));
+            }
+            
+            .user-info {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .user-stats {
+                justify-content: center;
+            }
+            
+            .accessibility-controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .main-menu, .game-container {
+                max-width: 100%;
+                padding: calc(20px * var(--scale-factor)) calc(15px * var(--scale-factor));
+            }
+            
+            /* Ajustes para imágenes en móviles */
+            .component-image {
+                width: calc(60px * var(--scale-factor));
+                height: calc(60px * var(--scale-factor));
+            }
+            
+            #pcBuildGame .component-item {
+                width: calc(110px * var(--scale-factor));
+                height: calc(110px * var(--scale-factor));
+            }
+            
+            #pcBuildGame .component-slot {
+                min-width: calc(110px * var(--scale-factor));
+                min-height: calc(110px * var(--scale-factor));
+            }
+            
+            #pcComponentsGame .options-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: calc(15px * var(--scale-factor));
+            }
+            
+            #pcComponentsGame .option {
+                height: 200px;
+                padding: calc(15px * var(--scale-factor));
+            }
+            
+            #pcComponentsGame .option-image {
+                width: calc(120px * var(--scale-factor));
+                height: calc(120px * var(--scale-factor));
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Elementos de animación -->
+        <div class="confetti-container" id="confettiContainer"></div>
+        
+        <div class="celebration-overlay" id="celebrationOverlay">
+            <div class="celebration-content">
+                <div class="celebration-icon">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <h2 class="celebration-title" id="celebrationTitle">¡Nivel Completado!</h2>
+                <p class="celebration-message" id="celebrationMessage"></p>
+            </div>
+        </div>
+        
+        <div class="level-transition" id="levelTransition">
+            <div class="level-transition-content">
+                <h2 class="level-transition-title">¡Siguiente Nivel!</h2>
+                <p class="level-transition-message" id="levelTransitionMessage">Cargando nivel...</p>
+            </div>
+        </div>
+
+        <!-- Modal de confirmación -->
+        <div class="modal-overlay" id="resetModal">
+            <div class="modal-content">
+                <h3 class="modal-title"><i class="fas fa-exclamation-triangle"></i> Confirmar Reinicio</h3>
+                <p class="modal-message">¿Estás seguro de que quieres reiniciar todos tus datos?<br>Esta acción eliminará todo tu progreso, puntos y recompensas.</p>
+                <div class="modal-buttons">
+                    <button class="btn btn-secondary" id="cancelResetBtn">Cancelar</button>
+                    <button class="btn btn-warning" id="confirmResetBtn">Sí, Reiniciar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú principal -->
+        <div class="main-menu" id="mainMenu">
+            <div class="header">
+                <h1 class="platform-title"><i class="fas fa-laptop-code"></i> TechLearn</h1>
+                <p class="platform-subtitle">Aprende tecnología de forma interactiva y accesible</p>
+            </div>
+            
+            <div class="user-info">
+                <div class="user-stats">
+                    <div class="stat">
+                        <div class="stat-value" id="totalPoints">0</div>
+                        <div class="stat-label">Puntos Totales</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="completedLevels">0</div>
+                        <div class="stat-label">Niveles Completados</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="totalRewards">0</div>
+                        <div class="stat-label">Recompensas</div>
+                    </div>
+                </div>
+                <div>
+                    <button class="btn btn-success" id="viewRewardsBtn">
+                        <i class="fas fa-trophy"></i> Ver Recompensas
+                    </button>
+                </div>
+            </div>
+            
+            <div class="games-grid">
+                <!-- Juego 1: Ensamblaje de PC -->
+                <div class="game-card">
+                    <div class="game-icon">
+                        <i class="fas fa-desktop"></i>
+                    </div>
+                    <h2 class="game-title">Ensambla una PC</h2>
+                    <p class="game-description">Simulador de ensamblaje de computadoras. Arma una PC desde cero.</p>
+                    <div class="game-levels" id="pcBuildLevels"></div>
+                    <button class="play-btn" id="playPcBuildBtn">
+                        <i class="fas fa-play"></i> Jugar Nivel <span id="pcBuildCurrentLevel">1</span>
+                    </button>
+                </div>
+                
+                <!-- Juego 2: Teclado -->
+                <div class="game-card">
+                    <div class="game-icon">
+                        <i class="fas fa-keyboard"></i>
+                    </div>
+                    <h2 class="game-title">Domina el Teclado</h2>
+                    <p class="game-description">Aprende a usar el teclado eficientemente. Mejora tu velocidad y precisión.</p>
+                    <div class="game-levels" id="keyboardLevels"></div>
+                    <button class="play-btn" id="playKeyboardBtn">
+                        <i class="fas fa-play"></i> Jugar Nivel <span id="keyboardCurrentLevel">1</span>
+                    </button>
+                </div>
+                
+                <!-- Juego 3: Componentes de PC -->
+                <div class="game-card">
+                    <div class="game-icon">
+                        <i class="fas fa-microchip"></i>
+                    </div>
+                    <h2 class="game-title">Componentes de PC</h2>
+                    <p class="game-description">Identifica y aprende sobre componentes de computadora.</p>
+                    <div class="game-levels" id="pcComponentsLevels"></div>
+                    <button class="play-btn" id="playPcComponentsBtn">
+                        <i class="fas fa-play"></i> Jugar Nivel <span id="pcComponentsCurrentLevel">1</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Panel de accesibilidad -->
+            <div class="game-accessibility-panel">
+                <h3 class="accessibility-title"><i class="fas fa-universal-access"></i> Configuración de Accesibilidad</h3>
+                <div class="accessibility-controls">
+                    <div class="control-group">
+                        <label for="highContrastToggle">Alto Contraste</label>
+                        <label class="switch">
+                            <input type="checkbox" id="highContrastToggle">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label for="fontSizeSlider">Tamaño de Fuente</label>
+                        <input type="range" id="fontSizeSlider" class="range-control" min="12" max="24" value="16" step="1">
+                        <span id="fontSizeValue">16px</span>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label for="soundToggle">Sonidos y Voz</label>
+                        <label class="switch">
+                            <input type="checkbox" id="soundToggle" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Botón para reiniciar datos -->
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="reset-data-btn" id="resetDataBtn">
+                    <i class="fas fa-user-slash"></i> Reiniciar Datos de Usuario
+                </button>
+                <p style="font-size: 0.8rem; margin-top: 10px; color: rgba(255, 255, 255, 0.6);">
+                    Esto borrará todo tu progreso como si fueras un nuevo usuario
+                </p>
+            </div>
+        </div>
+        
+        <!-- Juego 1: Ensamblaje de PC (REPARADO) -->
+        <div class="game-container" id="pcBuildGame">
+            <div class="game-header">
+                <h1><i class="fas fa-desktop"></i> Ensambla una PC</h1>
+                <div class="game-progress">
+                    <div class="level-badge">Nivel <span id="pcBuildGameLevel">1</span>/5</div>
+                    <button class="level-selector-btn" id="pcBuildLevelSelectorBtn">
+                        <i class="fas fa-list-ol"></i> Seleccionar Nivel
+                    </button>
+                    <button class="back-btn" id="backFromPcBuild">
+                        <i class="fas fa-arrow-left"></i> Volver al Menú
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Panel de selección de niveles -->
+            <div class="level-selector-panel" id="pcBuildLevelSelectorPanel">
+                <h3 class="level-selector-title">Seleccionar Nivel - Ensambla una PC</h3>
+                <div class="levels-grid" id="pcBuildLevelsGrid"></div>
+            </div>
+            
+            <div class="game-content">
+                <div class="game-instruction" id="pcBuildInstruction">
+                    Arrastra las imágenes de los componentes a las áreas designadas.
+                </div>
+                
+                <div class="workspace">
+                    <div class="assembly-area" id="pcAssemblyArea"></div>
+                    <div class="components-panel" id="pcBuildComponents"></div>
+                </div>
+                
+                <div id="pcAssembledView" class="pc-assembled" style="display: none;"></div>
+                
+                <div class="controls">
+                    <button class="btn btn-primary" id="checkPcBuildBtn">
+                        <i class="fas fa-check"></i> Verificar Ensamblaje
+                    </button>
+                    <button class="btn btn-secondary" id="resetPcBuildBtn">
+                        <i class="fas fa-redo"></i> Reiniciar
+                    </button>
+                    <button class="btn btn-success" id="hintPcBuildBtn">
+                        <i class="fas fa-lightbulb"></i> Pista
+                    </button>
+                    <button class="btn btn-success hidden" id="nextPcBuildLevelBtn">
+                        <i class="fas fa-forward"></i> Siguiente Nivel
+                    </button>
+                </div>
+                
+                <div id="pcBuildMessage" class="message info">
+                    Arrastra los componentes a las áreas designadas.
+                </div>
+            </div>
+        </div>
+        
+        <!-- Juego 2: Teclado -->
+        <div class="game-container" id="keyboardGame">
+            <div class="game-header">
+                <h1><i class="fas fa-keyboard"></i> Domina el Teclado</h1>
+                <div class="game-progress">
+                    <div class="level-badge">Nivel <span id="keyboardGameLevel">1</span>/7</div>
+                    <button class="level-selector-btn" id="keyboardLevelSelectorBtn">
+                        <i class="fas fa-list-ol"></i> Seleccionar Nivel
+                    </button>
+                    <button class="back-btn" id="backFromKeyboard">
+                        <i class="fas fa-arrow-left"></i> Volver al Menú
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Panel de selección de niveles para Teclado -->
+            <div class="level-selector-panel" id="keyboardLevelSelectorPanel">
+                <h3 class="level-selector-title">Seleccionar Nivel - Domina el Teclado</h3>
+                <div class="levels-grid" id="keyboardLevelsGrid"></div>
+            </div>
+            
+            <div class="game-content">
+                <div class="instruction" id="keyboardInstruction">
+                    Presiona la tecla: <strong>Enter</strong>
+                </div>
+                
+                <div class="keyboard-display">
+                    <div class="key-to-press" id="keyToPress">Enter</div>
+                    <div id="keyCombination" class="key-combination"></div>
+                    <p class="key-progress" id="keyProgress">Tecla 1 de 3</p>
+                    <p>Presiona la tecla o combinación indicada en tu teclado físico</p>
+                </div>
+                
+                <div class="key-info" id="keyInfo">
+                    <h3>Función: <span id="keyName">Enter</span></h3>
+                    <p id="keyDescription">Confirmar acciones. Se utiliza para enviar formularios, ejecutar comandos y crear nuevas líneas en procesadores de texto.</p>
+                </div>
+                
+                <div class="controls" style="margin-top: 20px;">
+                    <button class="btn btn-primary hidden" id="nextKeyBtn">
+                        <i class="fas fa-forward"></i> Siguiente Tecla
+                    </button>
+                    <button class="btn btn-secondary" id="resetKeyboardBtn">
+                        <i class="fas fa-redo"></i> Reiniciar Nivel
+                    </button>
+                    <button class="btn btn-success hidden" id="nextKeyboardLevelBtn">
+                        <i class="fas fa-forward"></i> Siguiente Nivel
+                    </button>
+                </div>
+                
+                <div id="keyboardMessage" class="message info">
+                    Presiona la tecla indicada en tu teclado físico.
+                </div>
+            </div>
+        </div>
+        
+        <!-- Juego 3: Componentes de PC (MODIFICADO: SOLO IMÁGENES, CON 19 NIVELES) -->
+        <div class="game-container" id="pcComponentsGame">
+            <div class="game-header">
+                <h1><i class="fas fa-microchip"></i> Componentes de PC</h1>
+                <div class="game-progress">
+                    <div class="level-badge">Nivel <span id="pcComponentsGameLevel">1</span>/19</div>
+                    <button class="level-selector-btn" id="pcComponentsLevelSelectorBtn">
+                        <i class="fas fa-list-ol"></i> Seleccionar Nivel
+                    </button>
+                    <button class="back-btn" id="backFromPC">
+                        <i class="fas fa-arrow-left"></i> Volver al Menú
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Panel de selección de niveles para Componentes -->
+            <div class="level-selector-panel" id="pcComponentsLevelSelectorPanel">
+                <h3 class="level-selector-title">Seleccionar Nivel - Componentes de PC</h3>
+                <div class="levels-grid" id="pcComponentsLevelsGrid"></div>
+            </div>
+            
+            <div class="game-content">
+                <div class="question" id="pcQuestion">
+                    Selecciona la imagen que corresponde a un <strong>Monitor</strong>:
+                </div>
+                
+                <div class="options-grid" id="pcOptionsGrid"></div>
+                
+                <div class="component-info" id="componentInfo" style="display: none;"></div>
+                
+                <div class="controls" style="margin-top: 20px;">
+                    <button class="btn btn-primary hidden" id="nextComponentBtn">
+                        <i class="fas fa-forward"></i> Siguiente Pregunta
+                    </button>
+                    <button class="btn btn-secondary" id="resetPCBtn">
+                        <i class="fas fa-redo"></i> Reiniciar Nivel
+                    </button>
+                    <button class="btn btn-success hidden" id="nextPcComponentsLevelBtn">
+                        <i class="fas fa-forward"></i> Siguiente Nivel
+                    </button>
+                </div>
+                
+                <div id="pcMessage" class="message info">
+                    Selecciona la imagen correcta.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== SISTEMA DE DATOS ====================
+        
+        let userData = {
+            points: 0,
+            completedLevels: 0,
+            rewards: 0,
+            gameProgress: {
+                pcBuildGame: { currentLevel: 1, completedLevels: [], maxLevel: 5 },
+                keyboardGame: { currentLevel: 1, completedLevels: [], maxLevel: 7 },
+                pcComponentsGame: { currentLevel: 1, completedLevels: [], maxLevel: 19 } // AHORA 19 NIVELES
+            },
+            unlockedRewards: [],
+            fontSize: 16,
+            scaleFactor: 1,
+            highContrast: false,
+            soundEnabled: true,
+            autoAdvance: true
+        };
+
+        const rewards = [
+            { level: 1, title: "Principiante", icon: "fas fa-star", description: "Completaste el primer nivel" },
+            { level: 3, title: "Aprendiz", icon: "fas fa-graduation-cap", description: "Avanzas en tu aprendizaje" },
+            { level: 5, title: "Avanzado", icon: "fas fa-rocket", description: "Dominas conceptos complejos" },
+            { level: 7, title: "Maestro", icon: "fas fa-trophy", description: "¡Eres un maestro en tecnología!" }
+        ];
+
+        // ==================== FUNCIONES DE DATOS ====================
+        
+        function loadUserData() {
+            const saved = localStorage.getItem('techLearnUserData');
+            if (saved) {
+                const parsed = JSON.parse(saved);
+                userData = {...userData, ...parsed};
+                
+                if (!userData.fontSize) userData.fontSize = 16;
+                if (!userData.scaleFactor) userData.scaleFactor = 1;
+                if (userData.highContrast === undefined) userData.highContrast = false;
+                if (userData.soundEnabled === undefined) userData.soundEnabled = true;
+                if (userData.autoAdvance === undefined) userData.autoAdvance = true;
+            }
+            applyFontSize(userData.fontSize);
+            applyHighContrast(userData.highContrast);
+            updateSoundToggle(userData.soundEnabled);
+            updateUI();
+        }
+
+        function saveUserData() {
+            localStorage.setItem('techLearnUserData', JSON.stringify(userData));
+            updateUI();
+        }
+
+        function updateUI() {
+            document.getElementById('totalPoints').textContent = userData.points;
+            document.getElementById('completedLevels').textContent = userData.completedLevels;
+            document.getElementById('totalRewards').textContent = userData.rewards;
+            
+            updateGameCard('pcBuildGame', 'pcBuildCurrentLevel', 'pcBuildLevels');
+            updateGameCard('keyboardGame', 'keyboardCurrentLevel', 'keyboardLevels');
+            updateGameCard('pcComponentsGame', 'pcComponentsCurrentLevel', 'pcComponentsLevels');
+        }
+
+        function updateGameCard(gameId, levelElementId, dotsContainerId) {
+            const progress = userData.gameProgress[gameId];
+            document.getElementById(levelElementId).textContent = progress.currentLevel;
+            
+            const container = document.getElementById(dotsContainerId);
+            container.innerHTML = '';
+            for (let i = 1; i <= progress.maxLevel; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'level-dot';
+                if (progress.completedLevels.includes(i)) {
+                    dot.classList.add('completed');
+                } else if (i === progress.currentLevel) {
+                    dot.classList.add('current');
+                }
+                container.appendChild(dot);
+            }
+        }
+
+        function completeLevel(gameId, level) {
+            const progress = userData.gameProgress[gameId];
+            
+            if (!progress.completedLevels.includes(level)) {
+                progress.completedLevels.push(level);
+                userData.completedLevels++;
+                
+                const pointsEarned = level * 100;
+                userData.points += pointsEarned;
+                
+                const reward = rewards.find(r => r.level === level);
+                if (reward && !userData.unlockedRewards.includes(level)) {
+                    userData.unlockedRewards.push(level);
+                    userData.rewards++;
+                }
+                
+                saveUserData();
+                
+                // Actualizar los grids de niveles
+                if (currentGame) {
+                    updateLevelGrid(currentGame, `${currentGame}LevelsGrid`);
+                }
+                
+                return pointsEarned;
+            }
+            return 0;
+        }
+
+        // ==================== FUNCIONALIDAD DEL MENÚ ====================
+        
+        const mainMenu = document.getElementById('mainMenu');
+        const resetDataBtn = document.getElementById('resetDataBtn');
+        const resetModal = document.getElementById('resetModal');
+        const cancelResetBtn = document.getElementById('cancelResetBtn');
+        const confirmResetBtn = document.getElementById('confirmResetBtn');
+
+        document.getElementById('playPcBuildBtn').addEventListener('click', () => showGame('pcBuildGame'));
+        document.getElementById('playKeyboardBtn').addEventListener('click', () => showGame('keyboardGame'));
+        document.getElementById('playPcComponentsBtn').addEventListener('click', () => showGame('pcComponentsGame'));
+
+        document.getElementById('backFromPcBuild').addEventListener('click', showMainMenu);
+        document.getElementById('backFromKeyboard').addEventListener('click', showMainMenu);
+        document.getElementById('backFromPC').addEventListener('click', showMainMenu);
+
+        resetDataBtn.addEventListener('click', () => {
+            resetModal.style.display = 'flex';
+            readAloud("¿Estás seguro de que quieres reiniciar todos tus datos?");
+        });
+
+        cancelResetBtn.addEventListener('click', () => {
+            resetModal.style.display = 'none';
+            readAloud("Reinicio cancelado.");
+        });
+
+        confirmResetBtn.addEventListener('click', () => {
+            userData = {
+                points: 0,
+                completedLevels: 0,
+                rewards: 0,
+                gameProgress: {
+                    pcBuildGame: { currentLevel: 1, completedLevels: [], maxLevel: 5 },
+                    keyboardGame: { currentLevel: 1, completedLevels: [], maxLevel: 7 },
+                    pcComponentsGame: { currentLevel: 1, completedLevels: [], maxLevel: 19 } // AHORA 19 NIVELES
+                },
+                unlockedRewards: [],
+                fontSize: 16,
+                scaleFactor: 1,
+                highContrast: false,
+                soundEnabled: true,
+                autoAdvance: true
+            };
+            
+            saveUserData();
+            resetModal.style.display = 'none';
+            readAloud("Datos reiniciados correctamente.");
+            
+            if (currentGame) {
+                initCurrentGame();
+            }
+            showMainMenu();
+        });
+
+        let currentGame = null;
+        let currentLevel = 1;
+
+        function showGame(gameId) {
+            mainMenu.style.display = 'none';
+            document.querySelectorAll('.game-container').forEach(el => el.style.display = 'none');
+            document.querySelectorAll('.level-selector-panel').forEach(el => el.style.display = 'none');
+            
+            document.getElementById(gameId).style.display = 'block';
+            currentGame = gameId;
+            currentLevel = userData.gameProgress[gameId].currentLevel;
+            
+            initCurrentGame();
+            readAloud(`Juego ${getGameName(gameId)} iniciado. Nivel ${currentLevel}`);
+        }
+
+        function getGameName(gameId) {
+            switch(gameId) {
+                case 'pcBuildGame': return 'Ensambla una PC';
+                case 'keyboardGame': return 'Domina el Teclado';
+                case 'pcComponentsGame': return 'Componentes de PC';
+                default: return gameId;
+            }
+        }
+
+        function showMainMenu() {
+            document.querySelectorAll('.game-container').forEach(el => el.style.display = 'none');
+            document.querySelectorAll('.level-selector-panel').forEach(el => el.style.display = 'none');
+            mainMenu.style.display = 'block';
+            currentGame = null;
+            readAloud("Menú principal.");
+        }
+
+        // ==================== ACCESIBILIDAD ====================
+        
+        const highContrastToggle = document.getElementById('highContrastToggle');
+        const fontSizeSlider = document.getElementById('fontSizeSlider');
+        const fontSizeValue = document.getElementById('fontSizeValue');
+        const soundToggle = document.getElementById('soundToggle');
+
+        highContrastToggle.checked = userData.highContrast;
+        fontSizeSlider.value = userData.fontSize;
+        fontSizeValue.textContent = `${userData.fontSize}px`;
+        soundToggle.checked = userData.soundEnabled;
+
+        highContrastToggle.addEventListener('change', function() {
+            userData.highContrast = this.checked;
+            applyHighContrast(this.checked);
+            saveUserData();
+            readAloud(this.checked ? "Modo alto contraste activado" : "Modo alto contraste desactivado");
+        });
+
+        function applyHighContrast(enabled) {
+            if (enabled) {
+                document.body.classList.add('high-contrast');
+            } else {
+                document.body.classList.remove('high-contrast');
+            }
+        }
+
+        fontSizeSlider.addEventListener('input', function() {
+            const size = parseInt(this.value);
+            fontSizeValue.textContent = `${size}px`;
+            userData.fontSize = size;
+            userData.scaleFactor = size / 16;
+            applyFontSize(size);
+            saveUserData();
+        });
+
+        function applyFontSize(size) {
+            const scaleFactor = size / 16;
+            userData.scaleFactor = scaleFactor;
+            document.documentElement.style.setProperty('--base-font-size', `${size}px`);
+            document.documentElement.style.setProperty('--scale-factor', scaleFactor);
+        }
+
+        soundToggle.addEventListener('change', function() {
+            userData.soundEnabled = this.checked;
+            saveUserData();
+            if (!this.checked) {
+                speechSynthesis.cancel();
+            }
+            readAloud(this.checked ? "Sonidos activados" : "Sonidos desactivados");
+        });
+
+        function updateSoundToggle(enabled) {
+            soundToggle.checked = enabled;
+        }
+
+        // ==================== FUNCIONES COMUNES ====================
+        
+        function readAloud(text) {
+            if ('speechSynthesis' in window && userData.soundEnabled) {
+                speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'es-ES';
+                utterance.rate = 1.0;
+                
+                const voices = speechSynthesis.getVoices();
+                const spanishVoice = voices.find(voice => voice.lang.startsWith('es'));
+                if (spanishVoice) utterance.voice = spanishVoice;
+                
+                speechSynthesis.speak(utterance);
+            }
+        }
+
+        function playSound(type) {
+            if (!userData.soundEnabled) return;
+            
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                if (type === "success") {
+                    oscillator.frequency.setValueAtTime(523.25, audioContext.currentTime);
+                } else if (type === "error") {
+                    oscillator.frequency.setValueAtTime(392.00, audioContext.currentTime);
+                } else {
+                    oscillator.frequency.setValueAtTime(440.00, audioContext.currentTime);
+                }
+                
+                gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+                
+                oscillator.start();
+                oscillator.stop(audioContext.currentTime + 0.5);
+            } catch (e) {
+                console.log("Audio no disponible");
+            }
+        }
+
+        // ==================== ANIMACIONES ====================
+        
+        function showCelebration(title, message, points) {
+            const celebrationOverlay = document.getElementById('celebrationOverlay');
+            const celebrationTitle = document.getElementById('celebrationTitle');
+            const celebrationMessage = document.getElementById('celebrationMessage');
+            
+            celebrationTitle.textContent = title;
+            celebrationMessage.textContent = `${message} Ganaste ${points} puntos!`;
+            
+            celebrationOverlay.style.display = 'flex';
+            
+            createConfetti();
+            
+            playSound('success');
+            
+            readAloud(`${title}. ${message}. Ganaste ${points} puntos!`);
+            
+            if (userData.autoAdvance) {
+                setTimeout(() => {
+                    celebrationOverlay.style.display = 'none';
+                    autoAdvanceToNextLevel();
+                }, 3000);
+            }
+        }
+        
+        function createConfetti() {
+            const container = document.getElementById('confettiContainer');
+            container.innerHTML = '';
+            container.style.display = 'block';
+            
+            for (let i = 0; i < 150; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.width = Math.random() * 10 + 5 + 'px';
+                confetti.style.height = Math.random() * 15 + 10 + 'px';
+                confetti.style.backgroundColor = getRandomColor();
+                confetti.style.animationDuration = Math.random() * 3 + 2 + 's';
+                confetti.style.animationDelay = Math.random() * 2 + 's';
+                
+                container.appendChild(confetti);
+            }
+            
+            setTimeout(() => {
+                container.style.display = 'none';
+            }, 5000);
+        }
+        
+        function getRandomColor() {
+            const colors = [
+                '#4361ee', '#3a0ca3', '#4cc9f0', '#f72585', '#2ecc71', '#ff9e00'
+            ];
+            return colors[Math.floor(Math.random() * colors.length)];
+        }
+        
+        function showLevelTransition(level) {
+            const transition = document.getElementById('levelTransition');
+            const message = document.getElementById('levelTransitionMessage');
+            
+            message.textContent = `Cargando nivel ${level}...`;
+            transition.style.display = 'flex';
+            
+            setTimeout(() => {
+                transition.style.display = 'none';
+            }, 1500);
+        }
+        
+        function autoAdvanceToNextLevel() {
+            if (!currentGame) return;
+            
+            const progress = userData.gameProgress[currentGame];
+            const maxLevel = progress.maxLevel;
+            
+            if (currentLevel < maxLevel) {
+                showLevelTransition(currentLevel + 1);
+                
+                setTimeout(() => {
+                    progress.currentLevel++;
+                    currentLevel = progress.currentLevel;
+                    saveUserData();
+                    initCurrentGame();
+                    readAloud(`Siguiente nivel: ${currentLevel}`);
+                }, 1500);
+            } else {
+                readAloud("¡Felicidades! Has completado todos los niveles de este juego.");
+            }
+        }
+
+        // ==================== SELECTOR DE NIVELES ====================
+        
+        function setupLevelSelector(gameId, btnId, panelId, gridId) {
+            const btn = document.getElementById(btnId);
+            const panel = document.getElementById(panelId);
+            
+            btn.addEventListener('click', () => {
+                const isVisible = panel.style.display === 'block';
+                document.querySelectorAll('.level-selector-panel').forEach(el => el.style.display = 'none');
+                
+                if (!isVisible) {
+                    panel.style.display = 'block';
+                    updateLevelGrid(gameId, gridId);
+                    readAloud("Selector de niveles abierto.");
+                }
+            });
+            
+            updateLevelGrid(gameId, gridId);
+        }
+
+        function updateLevelGrid(gameId, gridId) {
+            const grid = document.getElementById(gridId);
+            if (!grid) return;
+            
+            const progress = userData.gameProgress[gameId];
+            const maxLevel = progress.maxLevel;
+            const completedLevels = progress.completedLevels;
+            
+            grid.innerHTML = '';
+            
+            for (let level = 1; level <= maxLevel; level++) {
+                const levelBtn = document.createElement('div');
+                levelBtn.className = 'level-option';
+                levelBtn.textContent = level;
+                
+                if (completedLevels.includes(level)) {
+                    levelBtn.classList.add('completed');
+                }
+                
+                if (level === progress.currentLevel) {
+                    levelBtn.classList.add('current');
+                }
+                
+                // Calcular niveles disponibles (el actual y los completados + el siguiente)
+                const lastCompleted = Math.max(...completedLevels, 0);
+                const isAvailable = level <= lastCompleted + 1 || completedLevels.includes(level);
+                
+                if (!isAvailable) {
+                    levelBtn.classList.add('locked');
+                    levelBtn.title = `Completa el nivel ${lastCompleted + 1} primero`;
+                } else {
+                    levelBtn.addEventListener('click', () => selectLevel(gameId, level));
+                    levelBtn.style.cursor = 'pointer';
+                }
+                
+                grid.appendChild(levelBtn);
+            }
+        }
+
+        function selectLevel(gameId, level) {
+            const progress = userData.gameProgress[gameId];
+            const completedLevels = progress.completedLevels;
+            
+            // Calcular el último nivel completado
+            const lastCompleted = Math.max(...completedLevels, 0);
+            
+            // Permitir seleccionar si: es nivel completado, es el siguiente nivel disponible, o es el nivel actual
+            if (completedLevels.includes(level) || level <= lastCompleted + 1 || level === progress.currentLevel) {
+                progress.currentLevel = level;
+                currentLevel = level;
+                saveUserData();
+                
+                // Reiniciar el juego con el nuevo nivel
+                initCurrentGame();
+                
+                // Cerrar el panel
+                document.getElementById(`${gameId}LevelSelectorPanel`).style.display = 'none';
+                
+                // Actualizar los dots en el menú principal
+                updateUI();
+                
+                readAloud(`Nivel ${level} seleccionado.`);
+            } else {
+                readAloud(`Nivel ${level} bloqueado. Completa el nivel ${lastCompleted + 1} primero.`);
+                playSound('error');
+            }
+        }
+
+        // ==================== JUEGO 1: ENSAMBLAJE DE PC - REPARADO ====================
+        
+        // Banco de imágenes para componentes (usando las imágenes originales)
+        const componentImagesDB = {
+            'monitor': 'img/monitor-computadora-estilo-dibujos-animados-aislado-sobre-fondo-blanco-ilustracion-stock-simbolo-computadora_258706-337.avif',
+            'keyboard': 'img/teclado-espac3b1ol-funciones.jpg',
+            'mouse': 'img/maxitec-logitech-mouse-gamer-logitech-g203-alambrco-910-005790-1.webp',
+            'motherboard': 'img/motherboard-683247_1280.webp',
+            'cpu': 'img/CPU-e1551228076500.jpg',
+            'ram': 'img/memoria-RAM-que-es-como-funciona.jpg',
+            'hdd': 'img/hdd.jpg',
+            'gpu': 'img/gpu.jpg',
+            'psu': 'img/caract-Fuente-de-Poder.jpg',
+            'cooler': 'img/603915cfb0707.webp',
+            'speakers': 'img/g101-parlante-2.jpg',
+            'webcam': 'img/D_NQ_NP_662412-MLU73760601837_012024-O.webp',
+            'case': 'img/cases.jpg',
+            'ssd': 'img/kodakssd.webp',
+            'headphones': 'img/616tDnOfX4L._AC_SL1500_.jpg'
+        };
+
+        const pcBuildLevels = {
+            1: {
+                title: "Componentes Básicos",
+                components: [
+                    { id: 'monitor', name: 'Monitor', description: 'Pantalla para visualizar información.' },
+                    { id: 'keyboard', name: 'Teclado', description: 'Para introducir texto y comandos.' },
+                    { id: 'mouse', name: 'Mouse', description: 'Dispositivo apuntador.' }
+                ],
+                slots: [
+                    { id: 'slot_monitor', label: 'Monitor', accepts: 'monitor' },
+                    { id: 'slot_keyboard', label: 'Teclado', accepts: 'keyboard' },
+                    { id: 'slot_mouse', label: 'Mouse', accepts: 'mouse' }
+                ]
+            },
+            2: {
+                title: "Componentes Principales",
+                components: [
+                    { id: 'motherboard', name: 'Placa Madre', description: 'Base donde se conectan todos los componentes.' },
+                    { id: 'cpu', name: 'Procesador', description: 'Cerebro de la computadora.' },
+                    { id: 'ram', name: 'Memoria RAM', description: 'Memoria temporal para procesos activos.' }
+                ],
+                slots: [
+                    { id: 'slot_motherboard', label: 'Placa Madre', accepts: 'motherboard' },
+                    { id: 'slot_cpu', label: 'Procesador', accepts: 'cpu' },
+                    { id: 'slot_ram', label: 'Memoria RAM', accepts: 'ram' }
+                ]
+            },
+            3: {
+                title: "Almacenamiento y Gráficos",
+                components: [
+                    { id: 'hdd', name: 'Disco Duro', description: 'Almacenamiento principal de datos.' },
+                    { id: 'gpu', name: 'Tarjeta Gráfica', description: 'Procesa gráficos y videos.' },
+                    { id: 'psu', name: 'Fuente de Poder', description: 'Proporciona energía.' }
+                ],
+                slots: [
+                    { id: 'slot_hdd', label: 'Disco Duro', accepts: 'hdd' },
+                    { id: 'slot_gpu', label: 'Tarjeta Gráfica', accepts: 'gpu' },
+                    { id: 'slot_psu', label: 'Fuente de Poder', accepts: 'psu' }
+                ]
+            },
+            4: {
+                title: "Refrigeración",
+                components: [
+                    { id: 'cooler', name: 'Cooler CPU', description: 'Refrigeración para el procesador.' },
+                    { id: 'speakers', name: 'Parlantes', description: 'Para reproducir sonido.' },
+                    { id: 'webcam', name: 'Webcam', description: 'Cámara para videollamadas.' }
+                ],
+                slots: [
+                    { id: 'slot_cooler', label: 'Cooler CPU', accepts: 'cooler' },
+                    { id: 'slot_speakers', label: 'Parlantes', accepts: 'speakers' },
+                    { id: 'slot_webcam', label: 'Webcam', accepts: 'webcam' }
+                ]
+            },
+            5: {
+                title: "Ensamblaje Completo",
+                components: [
+                    { id: 'case', name: 'Torre', description: 'Estructura de la computadora.' },
+                    { id: 'ssd', name: 'SSD', description: 'Almacenamiento rápido.' },
+                    { id: 'headphones', name: 'Audífonos', description: 'Para audio privado.' }
+                ],
+                slots: [
+                    { id: 'slot_case', label: 'Torre', accepts: 'case' },
+                    { id: 'slot_ssd', label: 'SSD', accepts: 'ssd' },
+                    { id: 'slot_headphones', label: 'Audífonos', accepts: 'headphones' }
+                ]
+            }
+        };
+
+        let placedComponents = {};
+        let draggedComponent = null;
+
+        function initPcBuildGame(level) {
+            const levelData = pcBuildLevels[level];
+            if (!levelData) return;
+
+            document.getElementById('pcBuildGameLevel').textContent = level;
+            document.getElementById('pcBuildInstruction').textContent = 'Arrastra las imágenes de los componentes a las áreas designadas.';
+            
+            document.getElementById('checkPcBuildBtn').classList.remove('hidden');
+            document.getElementById('resetPcBuildBtn').classList.remove('hidden');
+            document.getElementById('hintPcBuildBtn').classList.remove('hidden');
+            document.getElementById('nextPcBuildLevelBtn').classList.add('hidden');
+            document.getElementById('pcAssembledView').style.display = 'none';
+            
+            const assemblyArea = document.getElementById('pcAssemblyArea');
+            const componentsPanel = document.getElementById('pcBuildComponents');
+            assemblyArea.innerHTML = '';
+            componentsPanel.innerHTML = '';
+            placedComponents = {};
+            
+            // Crear las ranuras
+            levelData.slots.forEach(slot => {
+                const slotEl = document.createElement('div');
+                slotEl.className = 'component-slot';
+                slotEl.id = slot.id;
+                slotEl.dataset.accepts = slot.accepts;
+                slotEl.innerHTML = `<div class="slot-label">${slot.label}</div>`;
+                
+                // Eventos para arrastrar y soltar
+                slotEl.addEventListener('dragover', handleDragOver);
+                slotEl.addEventListener('drop', handleDrop);
+                slotEl.addEventListener('dragenter', handleDragEnter);
+                slotEl.addEventListener('dragleave', handleDragLeave);
+                
+                assemblyArea.appendChild(slotEl);
+            });
+            
+            // Crear los componentes arrastrables
+            levelData.components.forEach(comp => {
+                const compEl = document.createElement('div');
+                compEl.className = 'component-item';
+                compEl.id = `component_${comp.id}`;
+                compEl.dataset.id = comp.id;
+                compEl.dataset.name = comp.name;
+                compEl.dataset.type = comp.name.toLowerCase();
+                compEl.draggable = true;
+                
+                // Solo imagen, sin nombre
+                compEl.innerHTML = `
+                    <img src="${componentImagesDB[comp.id] || 'img/default.png'}" 
+                         class="component-image" 
+                         alt="${comp.name}"
+                         draggable="false"
+                         onerror="this.src='img/default.png'">
+                `;
+                
+                // Eventos de arrastre
+                compEl.addEventListener('dragstart', handleDragStart);
+                compEl.addEventListener('dragend', handleDragEnd);
+                
+                componentsPanel.appendChild(compEl);
+            });
+            
+            document.getElementById('pcBuildMessage').textContent = 'Arrastra los componentes a las áreas designadas.';
+            document.getElementById('pcBuildMessage').className = 'message info';
+            
+            readAloud(`Nivel ${level}: Arrastra las imágenes de los componentes a las áreas designadas.`);
+        }
+
+        // Funciones para manejar el arrastrar y soltar
+        function handleDragStart(e) {
+            // Solo permitir arrastrar si el componente no ha sido usado
+            if (e.target.classList.contains('used')) {
+                e.preventDefault();
+                return;
+            }
+            
+            draggedComponent = e.target;
+            e.dataTransfer.setData('text/plain', e.target.dataset.id);
+            e.target.style.opacity = '0.5';
+            
+            // Añadir clase de arrastre
+            setTimeout(() => {
+                e.target.classList.add('dragging');
+            }, 0);
+        }
+
+        function handleDragEnd(e) {
+            e.target.style.opacity = '1';
+            e.target.classList.remove('dragging');
+            draggedComponent = null;
+            
+            // Remover clases de hover de todas las ranuras
+            document.querySelectorAll('.component-slot').forEach(slot => {
+                slot.classList.remove('drag-over');
+            });
+        }
+
+        function handleDragOver(e) {
+            e.preventDefault();
+        }
+
+        function handleDragEnter(e) {
+            e.preventDefault();
+            const slot = e.target.closest('.component-slot');
+            if (slot && !slot.querySelector('.pc-component')) {
+                slot.classList.add('drag-over');
+            }
+        }
+
+        function handleDragLeave(e) {
+            const slot = e.target.closest('.component-slot');
+            if (slot) {
+                slot.classList.remove('drag-over');
+            }
+        }
+
+        function handleDrop(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            if (!draggedComponent) return;
+            
+            const slot = e.target.closest('.component-slot');
+            if (!slot) return;
+            
+            slot.classList.remove('drag-over');
+            
+            // Verificar si el slot ya tiene un componente
+            if (slot.querySelector('.pc-component')) {
+                document.getElementById('pcBuildMessage').textContent = 'Componente ya colocado o slot ocupado';
+                document.getElementById('pcBuildMessage').className = 'message error';
+                playSound('error');
+                return;
+            }
+            
+            // Verificar si el componente ya fue colocado
+            const compId = draggedComponent.dataset.id;
+            if (Object.values(placedComponents).includes(compId)) {
+                document.getElementById('pcBuildMessage').textContent = 'Componente ya colocado o slot ocupado';
+                document.getElementById('pcBuildMessage').className = 'message error';
+                playSound('error');
+                return;
+            }
+            
+            // Crear el componente colocado
+            const placedEl = document.createElement('div');
+            placedEl.className = 'pc-component placed';
+            placedEl.innerHTML = `
+                <img src="${draggedComponent.querySelector('img').src}" 
+                     class="component-image" 
+                     alt="${draggedComponent.dataset.name}"
+                     draggable="false">
+            `;
+            
+            slot.appendChild(placedEl);
+            slot.style.border = '2px solid var(--success-color)';
+            
+            // Marcar componente como usado
+            placedComponents[slot.id] = compId;
+            draggedComponent.classList.add('used');
+            draggedComponent.style.opacity = '0.3';
+            draggedComponent.style.cursor = 'not-allowed';
+            draggedComponent.draggable = false;
+            
+            const componentName = pcBuildLevels[currentLevel].components.find(c => c.id === compId)?.name || '';
+            document.getElementById('pcBuildMessage').textContent = `¡Correcto! ${componentName} colocado.`;
+            document.getElementById('pcBuildMessage').className = 'message success';
+            playSound('success');
+            
+            readAloud(`¡Correcto! ${componentName} colocado.`);
+        }
+
+        // Botones del juego
+        document.getElementById('checkPcBuildBtn').addEventListener('click', () => {
+            const levelData = pcBuildLevels[currentLevel];
+            if (Object.keys(placedComponents).length !== levelData.components.length) {
+                document.getElementById('pcBuildMessage').textContent = 'Coloca todos los componentes primero.';
+                document.getElementById('pcBuildMessage').className = 'message error';
+                playSound('error');
+                readAloud('Coloca todos los componentes primero.');
+                return;
+            }
+            
+            const points = completeLevel('pcBuildGame', currentLevel);
+            
+            const assembledView = document.getElementById('pcAssembledView');
+            assembledView.style.display = 'flex';
+            assembledView.innerHTML = '<h3 style="width: 100%; text-align: center; margin-bottom: 20px; color: var(--accent-color);">¡PC Ensamblada!</h3>';
+            
+            levelData.components.forEach(comp => {
+                const part = document.createElement('div');
+                part.className = 'pc-part';
+                part.innerHTML = `
+                    <img src="${componentImagesDB[comp.id] || 'img/default.png'}" 
+                         class="component-image" 
+                         alt="${comp.name}"
+                         style="width: 80px; height: 80px;">
+                    <div style="margin-top: 10px; font-weight: bold;">${comp.name}</div>
+                `;
+                assembledView.appendChild(part);
+            });
+            
+            showCelebration(
+                '¡Nivel Completado!',
+                `Has completado el nivel ${currentLevel} de Ensambla una PC.`,
+                points
+            );
+            
+            document.getElementById('pcBuildMessage').innerHTML = `¡Nivel ${currentLevel} completado!<br>Ganaste ${points} puntos.`;
+            document.getElementById('pcBuildMessage').className = 'message success';
+            
+            document.getElementById('checkPcBuildBtn').classList.add('hidden');
+            document.getElementById('resetPcBuildBtn').classList.add('hidden');
+            document.getElementById('hintPcBuildBtn').classList.add('hidden');
+            
+            if (!userData.autoAdvance && currentLevel < 5) {
+                document.getElementById('nextPcBuildLevelBtn').classList.remove('hidden');
+            }
+        });
+
+        document.getElementById('resetPcBuildBtn').addEventListener('click', () => {
+            initPcBuildGame(currentLevel);
+            readAloud('Nivel reiniciado.');
+        });
+
+        document.getElementById('hintPcBuildBtn').addEventListener('click', () => {
+            const levelData = pcBuildLevels[currentLevel];
+            const unplaced = levelData.components.filter(c => !Object.values(placedComponents).includes(c.id));
+            if (unplaced.length > 0) {
+                const hint = unplaced[0];
+                const slots = levelData.slots.filter(s => !placedComponents[s.id]);
+                if (slots.length > 0) {
+                    readAloud(`Pista: Coloca ${hint.name} en ${slots[0].label}`);
+                } else {
+                    readAloud('Pista: Todos los slots están ocupados.');
+                }
+            } else {
+                readAloud('Todos los componentes están colocados.');
+            }
+        });
+
+        document.getElementById('nextPcBuildLevelBtn').addEventListener('click', () => {
+            if (currentLevel < 5) {
+                userData.gameProgress.pcBuildGame.currentLevel++;
+                currentLevel = userData.gameProgress.pcBuildGame.currentLevel;
+                saveUserData();
+                initPcBuildGame(currentLevel);
+                readAloud(`Siguiente nivel: ${currentLevel}`);
+            }
+        });
+
+        // ==================== JUEGO 2: TECLADO ====================
+        
+        const keyboardLevels = {
+            1: {
+                title: "Teclas Básicas",
+                keys: [
+                    { key: 'Enter', name: 'Enter', description: 'Confirmar acciones. Se utiliza para enviar formularios, ejecutar comandos y crear nuevas líneas en procesadores de texto.' },
+                    { key: 'Space', name: 'Espacio', description: 'Insertar espacios entre palabras. Es la tecla más grande del teclado.' },
+                    { key: 'Backspace', name: 'Retroceso', description: 'Eliminar caracteres hacia la izquierda del cursor.' }
+                ]
+            },
+            2: {
+                title: "Teclas de Navegación",
+                keys: [
+                    { key: 'ArrowUp', name: 'Flecha Arriba', description: 'Mover el cursor o selección hacia arriba en documentos, páginas web o menús.' },
+                    { key: 'ArrowDown', name: 'Flecha Abajo', description: 'Mover el cursor o selección hacia abajo en documentos, páginas web o menús.' },
+                    { key: 'ArrowLeft', name: 'Flecha Izquierda', description: 'Mover el cursor o selección hacia la izquierda en documentos o páginas web.' }
+                ]
+            }
+        };
+
+        let currentKeyIndex = 0;
+        let keyboardScore = 0;
+        let keysToLearn = [];
+        let keyPressed = false;
+
+        function initKeyboardGame(level) {
+            const levelData = keyboardLevels[level];
+            if (!levelData) return;
+
+            document.getElementById('keyboardGameLevel').textContent = level;
+            
+            document.getElementById('nextKeyBtn').classList.add('hidden');
+            document.getElementById('resetKeyboardBtn').classList.remove('hidden');
+            document.getElementById('nextKeyboardLevelBtn').classList.add('hidden');
+            
+            keysToLearn = [...levelData.keys];
+            currentKeyIndex = 0;
+            keyboardScore = 0;
+            keyPressed = false;
+            
+            showKeyboardKey();
+            setupKeyboardListeners();
+            
+            readAloud(`Nivel ${level}: Presiona las teclas que se muestran en pantalla.`);
+        }
+
+        function showKeyboardKey() {
+            if (currentKeyIndex < keysToLearn.length) {
+                const key = keysToLearn[currentKeyIndex];
+                
+                if (key.combination) {
+                    document.getElementById('keyboardInstruction').innerHTML = `Presiona: <strong>${key.name}</strong>`;
+                    document.getElementById('keyToPress').textContent = key.combination[0];
+                    document.getElementById('keyCombination').textContent = `+ ${key.combination.slice(1).join(' + ')}`;
+                } else {
+                    document.getElementById('keyboardInstruction').innerHTML = `Presiona: <strong>${key.name}</strong>`;
+                    document.getElementById('keyToPress').textContent = key.key;
+                    document.getElementById('keyCombination').textContent = '';
+                }
+                
+                document.getElementById('keyName').textContent = key.name;
+                document.getElementById('keyDescription').textContent = key.description;
+                document.getElementById('keyProgress').textContent = `Tecla ${currentKeyIndex + 1} de ${keysToLearn.length}`;
+                document.getElementById('keyboardMessage').textContent = `Presiona ${key.name} en tu teclado`;
+                
+                keyPressed = false;
+                readAloud(`Presiona ${key.name}. ${key.description}`);
+            } else {
+                completeKeyboardLevel();
+            }
+        }
+
+        function setupKeyboardListeners() {
+            document.removeEventListener('keydown', handleKeyPress);
+            document.addEventListener('keydown', handleKeyPress);
+        }
+
+        function handleKeyPress(event) {
+            if (keyPressed || currentKeyIndex >= keysToLearn.length) return;
+            
+            const currentKey = keysToLearn[currentKeyIndex];
+            let isCorrect = false;
+            
+            if (currentKey.combination) {
+                const keysPressed = {
+                    'Control': event.ctrlKey,
+                    'Shift': event.shiftKey,
+                    'Alt': event.altKey,
+                    'Meta': event.metaKey
+                };
+                
+                isCorrect = currentKey.combination.every(key => 
+                    keysPressed[key] || event.key === key.toLowerCase() || event.key === key
+                );
+            } else {
+                isCorrect = event.key === currentKey.key || 
+                           (currentKey.key === 'Enter' && event.keyCode === 13) ||
+                           (currentKey.key === 'Space' && event.key === ' ') ||
+                           (currentKey.key === 'Backspace' && event.key === 'Backspace') ||
+                           (currentKey.key === 'ArrowUp' && event.key === 'ArrowUp') ||
+                           (currentKey.key === 'ArrowDown' && event.key === 'ArrowDown') ||
+                           (currentKey.key === 'ArrowLeft' && event.key === 'ArrowLeft');
+            }
+            
+            if (isCorrect) {
+                keyPressed = true;
+                keyboardScore++;
+                
+                document.getElementById('keyboardMessage').textContent = `¡Correcto! ${currentKey.name}`;
+                document.getElementById('keyboardMessage').className = 'message success';
+                document.getElementById('keyInfo').style.display = 'block';
+                
+                const keyElement = document.getElementById('keyToPress');
+                keyElement.style.backgroundColor = 'rgba(46, 204, 113, 0.2)';
+                keyElement.style.borderColor = 'var(--success-color)';
+                keyElement.style.boxShadow = '0 0 40px rgba(46, 204, 113, 0.7)';
+                
+                readAloud(`¡Correcto! ${currentKey.description}`);
+                playSound('success');
+                
+                setTimeout(() => {
+                    keyElement.style.backgroundColor = 'rgba(255, 255, 255, 0.1)';
+                    keyElement.style.borderColor = 'var(--accent-color)';
+                    keyElement.style.boxShadow = '0 0 40px rgba(76, 201, 240, 0.7)';
+                    
+                    currentKeyIndex++;
+                    showKeyboardKey();
+                }, 1500);
+            } else {
+                const keyElement = document.getElementById('keyToPress');
+                keyElement.style.backgroundColor = 'rgba(247, 37, 133, 0.2)';
+                keyElement.style.borderColor = 'var(--warning-color)';
+                keyElement.style.boxShadow = '0 0 40px rgba(247, 37, 133, 0.7)';
+                
+                setTimeout(() => {
+                    keyElement.style.backgroundColor = 'rgba(255, 255, 255, 0.1)';
+                    keyElement.style.borderColor = 'var(--accent-color)';
+                    keyElement.style.boxShadow = '0 0 40px rgba(76, 201, 240, 0.7)';
+                }, 500);
+                
+                document.getElementById('keyboardMessage').textContent = `Intenta de nuevo. Presiona ${currentKey.name}`;
+                document.getElementById('keyboardMessage').className = 'message error';
+                playSound('error');
+            }
+        }
+
+        function completeKeyboardLevel() {
+            const points = completeLevel('keyboardGame', currentLevel);
+            
+            showCelebration(
+                '¡Nivel Completado!',
+                `Has completado el nivel ${currentLevel} de Domina el Teclado. Teclas correctas: ${keyboardScore}/${keysToLearn.length}`,
+                points
+            );
+            
+            document.getElementById('keyboardMessage').innerHTML = `¡Nivel ${currentLevel} completado!<br>Ganaste ${points} puntos.<br>Teclas correctas: ${keyboardScore}/${keysToLearn.length}`;
+            document.getElementById('keyboardMessage').className = 'message success';
+            
+            document.getElementById('resetKeyboardBtn').classList.add('hidden');
+            
+            if (!userData.autoAdvance && currentLevel < 7) {
+                document.getElementById('nextKeyboardLevelBtn').classList.remove('hidden');
+            }
+        }
+
+        document.getElementById('nextKeyBtn').addEventListener('click', () => {
+            currentKeyIndex++;
+            showKeyboardKey();
+        });
+
+        document.getElementById('resetKeyboardBtn').addEventListener('click', () => {
+            initKeyboardGame(currentLevel);
+        });
+
+        document.getElementById('nextKeyboardLevelBtn').addEventListener('click', () => {
+            if (currentLevel < 7) {
+                userData.gameProgress.keyboardGame.currentLevel++;
+                currentLevel = userData.gameProgress.keyboardGame.currentLevel;
+                saveUserData();
+                initKeyboardGame(currentLevel);
+                readAloud(`Siguiente nivel: ${currentLevel}`);
+            }
+        });
+
+        // ==================== JUEGO 3: COMPONENTES DE PC (CON 19 NIVELES) ====================
+        
+        // Banco de imágenes SOLO para el juego de componentes (rutas locales)
+const pcComponentsImagesDB = {
+    // Nivel 1 - Componentes Externos Básicos
+    'monitor': 'img/monitor-computadora-estilo-dibujos-animados-aislado-sobre-fondo-blanco-ilustracion-stock-simbolo-computadora_258706-337.avif',
+    'keyboard': 'img/teclado-espac3b1ol-funciones.jpg',
+    'mouse': 'img/maxitec-logitech-mouse-gamer-logitech-g203-alambrco-910-005790-1.webp',
+    'speakers': 'img/g101-parlante-2.jpg',
+    
+    // Nivel 2 - Componentes Principales
+    'cpu': 'img3/procesador.png',
+    'ram': 'img3/memoria_ram.png',
+    'motherboard':  'img3/placa_base.png',
+    'gpu': 'img3/tarjeta_grafica.png',
+    
+    // Nivel 3 - Almacenamiento
+    'hdd': 'img3/disco_duro.png',
+    'ssd': 'img3/ssd.png',
+    'nvme': 'img3/nvme.png',
+    'external_drive': 'img3/disco_externo.png',
+    
+    // Nivel 4 - Fuentes y Refrigeración
+    'psu': 'img3/fuente_poder.png',
+    'cpu_cooler': 'img3/ventilador_cpu.png',
+    'case_fan': 'img3/ventilador_gabinete.png',
+    'liquid_cooling': 'img3/refrigeracion_liquida.png',
+    
+    // Nivel 5 - Conectividad
+    'wifi_card': 'img3/tarjeta_wifi.png',
+    'bluetooth': 'img3/bluetooth.png',
+    'ethernet': 'img3/tarjeta_ethernet.png',
+    'usb_hub': 'img3/usb_hub.png',
+    
+    // Nivel 6 - Periféricos Avanzados
+    'webcam': 'img3/webcam.png',
+    'microphone': 'img3/microfono.png',
+    'headset': 'img3/auriculares.png',
+    'graphic_tablet': 'img3/tableta_grafica.png',
+    
+    // Nivel 7 - Almacenamiento Óptico y Lectores
+    'dvd_drive': 'img3/lector_dvd.png',
+    'bluray_drive': 'img3/lector_bluray.png',
+    'card_reader': 'img3/lector_tarjetas.png',
+    'floppy_drive': 'img3/disquetera.png',
+    
+    // Nivel 8 - Tarjetas de Expansión
+    'sound_card': 'img3/tarjeta_sonido.png',
+    'capture_card': 'img3/tarjeta_capturadora.png',
+    'tv_tuner': 'img3/sintonizador_tv.png',
+    'raid_controller': 'img3/controlador_raid.png',
+    
+    // Nivel 9 - Componentes Internos Especializados
+    'thermal_paste': 'img3/pasta_termica.png',
+    'rgb_controller': 'img3/controlador_rgb.png',
+    'power_cables': 'img3/cables_alimentacion.png',
+    'sata_cables': 'img3/cables_sata.png',
+    
+    // Nivel 10 - Protección Eléctrica
+    'ups': 'img3/ups.png',
+    'surge_protector': 'img3/protector_sobretensiones.png',
+    'voltage_regulator': 'img3/regulador_voltaje.png',
+    'power_strip': 'img3/regleta_enchufes.png',
+    
+    // Nivel 11 - Gabinete y Accesorios
+    'computer_case': 'img3/gabinete.png',
+    'case_stand': 'img3/soporte_gabinete.png',
+    'cable_management': 'img3/organizador_cables.png',
+    'dust_filters': 'img3/filtros_antipolvos.png',
+    
+
+    
+    // Nivel 14 - Componentes de Servidor
+    'server_rack': 'img3/rack_servidor.png',
+    'server_psu': 'img3/fuente_redundante.png',
+    'ecc_ram': 'img3/ram_ecc.png',
+    'xeon_processor': 'img3/procesador_xeon.png',
+    
+    // Nivel 15 - Monitores y Visualización
+    'curved_monitor': 'img3/monitor_curvo.png',
+    'ultrawide': 'img3/monitor_ultrawide.png',
+    'touch_screen': 'img3/pantalla_tactil.png',
+    'projector': 'img3/proyector.png',
+    
+    // Nivel 18 - Componentes de Seguridad
+    'biometric_reader': 'img3/lector_biometrico.png',
+    'smartcard_reader': 'img3/lector_smartcard.png',
+    'security_lock': 'img3/candado_seguridad.png',
+    'privacy_filter': 'img3/filtro_privacidad.png',
+    
+    // Nivel 19 - Componentes VR y Gaming
+    'vr_headset': 'img3/gafas_vr.png',
+    'gaming_keyboard': 'img3/teclado_gaming.png',
+    'gaming_mouse': 'img3/raton_gaming.png',
+    'joystick': 'img3/mando.png',
+    
+    // Default (por si falta alguna imagen)
+    'default': 'img/default.png'
+};
+
+const pcComponentsLevels = {
+    1: {
+        title: "Componentes Externos Básicos",
+        components: [
+            { id: 'monitor', name: 'Monitor' },
+            { id: 'keyboard', name: 'Teclado' },
+            { id: 'mouse', name: 'Ratón' },
+            { id: 'speakers', name: 'Altavoces' }
+        ]
+    },
+    2: {
+        title: "Componentes Principales",
+        components: [
+            { id: 'cpu', name: 'Procesador (CPU)' },
+            { id: 'ram', name: 'Memoria RAM' },
+            { id: 'motherboard', name: 'Placa Base' },
+            { id: 'gpu', name: 'Tarjeta Gráfica' }
+        ]
+    },
+    3: {
+        title: "Almacenamiento",
+        components: [
+            { id: 'hdd', name: 'Disco Duro Mecánico (HDD)' },
+            { id: 'ssd', name: 'Unidad SSD' },
+            { id: 'nvme', name: 'SSD NVMe' },
+            { id: 'external_drive', name: 'Disco Duro Externo' }
+        ]
+    },
+    4: {
+        title: "Fuentes y Refrigeración",
+        components: [
+            { id: 'psu', name: 'Fuente de Alimentación' },
+            { id: 'cpu_cooler', name: 'Ventilador CPU' },
+            { id: 'case_fan', name: 'Ventilador Gabinete' },
+            { id: 'liquid_cooling', name: 'Refrigeración Líquida' }
+        ]
+    },
+    5: {
+        title: "Conectividad",
+        components: [
+            { id: 'wifi_card', name: 'Tarjeta WiFi' },
+            { id: 'bluetooth', name: 'Adaptador Bluetooth' },
+            { id: 'ethernet', name: 'Tarjeta Ethernet' },
+            { id: 'usb_hub', name: 'Hub USB' }
+        ]
+    },
+    6: {
+        title: "Periféricos Avanzados",
+        components: [
+            { id: 'webcam', name: 'Cámara Web' },
+            { id: 'microphone', name: 'Micrófono' },
+            { id: 'headset', name: 'Auriculares' },
+            { id: 'graphic_tablet', name: 'Tableta Gráfica' }
+        ]
+    },
+    7: {
+        title: "Almacenamiento Óptico y Lectores",
+        components: [
+            { id: 'dvd_drive', name: 'Lector DVD' },
+            { id: 'bluray_drive', name: 'Lector Blu-ray' },
+            { id: 'card_reader', name: 'Lector de Tarjetas' },
+            { id: 'floppy_drive', name: 'Unidad Disquetera' }
+        ]
+    },
+    8: {
+        title: "Tarjetas de Expansión",
+        components: [
+            { id: 'sound_card', name: 'Tarjeta de Sonido' },
+            { id: 'capture_card', name: 'Tarjeta Capturadora' },
+            { id: 'tv_tuner', name: 'Sintonizador TV' },
+            { id: 'raid_controller', name: 'Controlador RAID' }
+        ]
+    },
+    9: {
+        title: "Componentes Internos Especializados",
+        components: [
+            { id: 'thermal_paste', name: 'Pasta Térmica' },
+            { id: 'rgb_controller', name: 'Controlador RGB' },
+            { id: 'power_cables', name: 'Cables de Alimentación' },
+            { id: 'sata_cables', name: 'Cables SATA' }
+        ]
+    },
+    10: {
+        title: "Protección Eléctrica",
+        components: [
+            { id: 'ups', name: 'SAI (UPS)' },
+            { id: 'surge_protector', name: 'Protector Sobretensiones' },
+            { id: 'voltage_regulator', name: 'Regulador Voltaje' },
+            { id: 'power_strip', name: 'Regleta Enchufes' }
+        ]
+    },
+    11: {
+        title: "Gabinete y Accesorios",
+        components: [
+            { id: 'computer_case', name: 'Gabinete' },
+            { id: 'case_stand', name: 'Soporte Gabinete' },
+            { id: 'cable_management', name: 'Organizador Cables' },
+            { id: 'dust_filters', name: 'Filtros Antipolvo' }
+        ]
+    },
+    
+    12: {
+        title: "Componentes de Servidor",
+        components: [
+            { id: 'server_rack', name: 'Rack Servidor' },
+            { id: 'server_psu', name: 'Fuente Redundante' },
+            { id: 'ecc_ram', name: 'RAM ECC' },
+            { id: 'xeon_processor', name: 'Procesador Xeon' }
+        ]
+    },
+    13: {
+        title: "Monitores y Visualización",
+        components: [
+            { id: 'curved_monitor', name: 'Monitor Curvo' },
+            { id: 'ultrawide', name: 'Monitor UltraWide' },
+            { id: 'touch_screen', name: 'Pantalla Táctil' },
+            { id: 'projector', name: 'Proyector' }
+        ]
+    },
+    14: {
+        title: "Accesorios Ergonómicos",
+        components: [
+            { id: 'ergonomic_chair', name: 'Silla Ergonómica' },
+            { id: 'wrist_rest', name: 'Reposamuñecas' },
+            { id: 'monitor_arm', name: 'Brazo Monitor' },
+            { id: 'foot_rest', name: 'Reposapiés' }
+        ]
+    },
+    15: {
+        title: "Almacenamiento Empresarial",
+        components: [
+            { id: 'nas', name: 'NAS' },
+            { id: 'san_storage', name: 'Almacenamiento SAN' },
+            { id: 'tape_drive', name: 'Unidad Cinta' },
+            { id: 'cloud_storage', name: 'Almacenamiento Nube' }
+        ]
+    },
+    16: {
+        title: "Componentes de Seguridad",
+        components: [
+            { id: 'biometric_reader', name: 'Lector Biométrico' },
+            { id: 'smartcard_reader', name: 'Lector Smartcard' },
+            { id: 'security_lock', name: 'Candado Seguridad' },
+            { id: 'privacy_filter', name: 'Filtro Privacidad' }
+        ]
+    },
+    17: {
+        title: "Componentes VR y Gaming",
+        components: [
+            { id: 'vr_headset', name: 'Gafas VR' },
+            { id: 'gaming_keyboard', name: 'Teclado Gaming' },
+            { id: 'gaming_mouse', name: 'Ratón Gaming' },
+            { id: 'joystick', name: 'Mando/Joypad' }
+        ]
+    }
+};
+
+let questions = [];
+let currentQuestionIndex = 0;
+let pcComponentsScore = 0;
+
+// Función para obtener el máximo nivel disponible
+function getMaxPcComponentsLevel() {
+    return userData.gameProgress.pcComponentsGame.maxLevel;
+}
+
+function initPcComponentsGame(level) {
+    const levelData = pcComponentsLevels[level];
+    if (!levelData) return;
+
+    document.getElementById('pcComponentsGameLevel').textContent = level;
+    
+    document.getElementById('nextComponentBtn').classList.add('hidden');
+    document.getElementById('resetPCBtn').classList.remove('hidden');
+    document.getElementById('nextPcComponentsLevelBtn').classList.add('hidden');
+    
+    questions = generateQuestions(levelData.components);
+    currentQuestionIndex = 0;
+    pcComponentsScore = 0;
+    
+    showComponentQuestion();
+    
+    readAloud(`Nivel ${level}: Selecciona la imagen correcta.`);
+}
+
+function generateQuestions(components) {
+    const questions = [];
+    const allComponents = Object.keys(pcComponentsImagesDB); // AHORA USA SU PROPIA BASE DE DATOS
+    
+    components.forEach(component => {
+        const options = [component.id];
+        
+        while (options.length < 4) {
+            const randomComp = allComponents[Math.floor(Math.random() * allComponents.length)];
+            if (!options.includes(randomComp) && randomComp !== 'default') {
+                options.push(randomComp);
+            }
+        }
+        
+        for (let i = options.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [options[i], options[j]] = [options[j], options[i]];
+        }
+        
+        questions.push({
+            correct: component.id,
+            correctName: component.name,
+            options: options
+        });
+    });
+    
+    return questions;
+}
+
+function showComponentQuestion() {
+    if (currentQuestionIndex < questions.length) {
+        const question = questions[currentQuestionIndex];
+        
+        document.getElementById('pcQuestion').innerHTML = `Selecciona la imagen que corresponde a un <strong>${question.correctName}</strong>:`;
+        
+        const optionsGrid = document.getElementById('pcOptionsGrid');
+        optionsGrid.innerHTML = '';
+        
+        question.options.forEach(optionId => {
+            const option = document.createElement('div');
+            option.className = 'option';
+            option.dataset.id = optionId;
+            
+            // SOLO IMAGEN, SIN NOMBRE - USA SU PROPIA BASE DE DATOS
+            option.innerHTML = `
+                <img src="${pcComponentsImagesDB[optionId] || pcComponentsImagesDB.default}" 
+                     class="option-image" 
+                     alt="${optionId}"
+                     draggable="false"
+                     onerror="this.src='${pcComponentsImagesDB.default}'">
+            `;
+            
+            option.addEventListener('click', () => handleComponentSelection(option, optionId, question.correct));
+            optionsGrid.appendChild(option);
+        });
+        
+        document.getElementById('pcMessage').textContent = `Pregunta ${currentQuestionIndex + 1} de ${questions.length}`;
+        document.getElementById('componentInfo').style.display = 'none';
+    } else {
+        completePcComponentsLevel();
+    }
+}
+
+function handleComponentSelection(selectedElement, selectedId, correctId) {
+    if (selectedElement.classList.contains('selected')) return;
+    
+    document.querySelectorAll('#pcOptionsGrid .option').forEach(opt => {
+        opt.classList.add('selected');
+        opt.style.pointerEvents = 'none';
+    });
+    
+    if (selectedId === correctId) {
+        selectedElement.classList.add('correct');
+        pcComponentsScore++;
+        document.getElementById('pcMessage').textContent = '¡Correcto!';
+        document.getElementById('pcMessage').className = 'message success';
+        readAloud(`¡Correcto! Es un ${questions[currentQuestionIndex].correctName}`);
+        playSound('success');
+    } else {
+        selectedElement.classList.add('incorrect');
+        document.querySelector(`#pcOptionsGrid .option[data-id="${correctId}"]`).classList.add('correct');
+        document.getElementById('pcMessage').textContent = `Incorrecto. La respuesta correcta es ${questions[currentQuestionIndex].correctName}`;
+        document.getElementById('pcMessage').className = 'message error';
+        readAloud(`Incorrecto. La respuesta correcta es ${questions[currentQuestionIndex].correctName}`);
+        playSound('error');
+    }
+    
+    const correctComponent = Object.entries(pcComponentsLevels).flatMap(level => 
+        level[1].components.find(c => c.id === correctId)
+    ).find(c => c);
+    
+    if (correctComponent) {
+        document.getElementById('componentInfo').innerHTML = `
+            <h3>${correctComponent.name}</h3>
+            <p>Este es un componente importante de la computadora.</p>
+        `;
+        document.getElementById('componentInfo').style.display = 'block';
+    }
+    
+    setTimeout(() => {
+        document.getElementById('nextComponentBtn').classList.remove('hidden');
+    }, 1000);
+}
+
+function completePcComponentsLevel() {
+    const points = completeLevel('pcComponentsGame', currentLevel);
+    const maxLevel = getMaxPcComponentsLevel();
+    
+    showCelebration(
+        '¡Nivel Completado!',
+        `Has completado el nivel ${currentLevel} de Componentes de PC. Respuestas correctas: ${pcComponentsScore}/${questions.length}`,
+        points
+    );
+    
+    document.getElementById('pcMessage').innerHTML = `¡Nivel ${currentLevel} completado!<br>Respuestas correctas: ${pcComponentsScore}/${questions.length}<br>Ganaste ${points} puntos.`;
+    document.getElementById('pcMessage').className = 'message success';
+    
+    document.getElementById('resetPCBtn').classList.add('hidden');
+    document.getElementById('nextComponentBtn').classList.add('hidden');
+    
+    if (!userData.autoAdvance && currentLevel < maxLevel) {
+        document.getElementById('nextPcComponentsLevelBtn').classList.remove('hidden');
+    }
+    
+    if (currentLevel >= maxLevel) {
+        document.getElementById('pcMessage').innerHTML += '<br><br><strong>🎉 ¡FELICIDADES! Has completado TODOS los niveles disponibles. 🎉</strong>';
+    }
+}
+
+document.getElementById('nextComponentBtn').addEventListener('click', () => {
+    currentQuestionIndex++;
+    showComponentQuestion();
+    document.getElementById('nextComponentBtn').classList.add('hidden');
+});
+
+document.getElementById('resetPCBtn').addEventListener('click', () => {
+    initPcComponentsGame(currentLevel);
+});
+
+document.getElementById('nextPcComponentsLevelBtn').addEventListener('click', () => {
+    const maxLevel = getMaxPcComponentsLevel();
+    
+    if (currentLevel < maxLevel) {
+        userData.gameProgress.pcComponentsGame.currentLevel++;
+        currentLevel = userData.gameProgress.pcComponentsGame.currentLevel;
+        saveUserData();
+        initPcComponentsGame(currentLevel);
+        readAloud(`Siguiente nivel: ${currentLevel}`);
+    }
+}); 
+
+        // ==================== FUNCIÓN PARA INICIAR EL JUEGO ACTUAL ====================
+        
+        function initCurrentGame() {
+            if (!currentGame) return;
+            
+            switch(currentGame) {
+                case 'pcBuildGame':
+                    initPcBuildGame(currentLevel);
+                    break;
+                case 'keyboardGame':
+                    initKeyboardGame(currentLevel);
+                    break;
+                case 'pcComponentsGame':
+                    initPcComponentsGame(currentLevel);
+                    break;
+            }
+        }
+
+        // ==================== INICIALIZACIÓN ====================
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            loadUserData();
+            updateUI();
+            
+            // Configurar selectores de nivel
+            setupLevelSelector('pcBuildGame', 'pcBuildLevelSelectorBtn', 'pcBuildLevelSelectorPanel', 'pcBuildLevelsGrid');
+            setupLevelSelector('keyboardGame', 'keyboardLevelSelectorBtn', 'keyboardLevelSelectorPanel', 'keyboardLevelsGrid');
+            setupLevelSelector('pcComponentsGame', 'pcComponentsLevelSelectorBtn', 'pcComponentsLevelSelectorPanel', 'pcComponentsLevelsGrid');
+            
+            // Inicializar los grids de niveles
+            updateLevelGrid('keyboardGame', 'keyboardLevelsGrid');
+            updateLevelGrid('pcComponentsGame', 'pcComponentsLevelsGrid');
+            
+            // SISTEMA DE RECOMPENSAS CORREGIDO
+            document.getElementById('viewRewardsBtn').addEventListener('click', () => {
+                // Crear modal de recompensas si no existe
+                let rewardsModal = document.getElementById('rewardsModal');
+                
+                if (!rewardsModal) {
+                    rewardsModal = document.createElement('div');
+                    rewardsModal.className = 'modal-overlay';
+                    rewardsModal.id = 'rewardsModal';
+                    rewardsModal.innerHTML = `
+                        <div class="modal-content" style="max-width: 600px;">
+                            <h3 class="modal-title"><i class="fas fa-trophy"></i> Tus Recompensas</h3>
+                            <div id="rewardsList" style="max-height: 400px; overflow-y: auto; margin-bottom: 20px;"></div>
+                            <div class="modal-buttons">
+                                <button class="btn btn-secondary" id="closeRewardsBtn">Cerrar</button>
+                            </div>
+                        </div>
+                    `;
+                    document.body.appendChild(rewardsModal);
+                    
+                    document.getElementById('closeRewardsBtn').addEventListener('click', () => {
+                        rewardsModal.style.display = 'none';
+                    });
+                }
+                
+                // Generar lista de recompensas
+                const rewardsList = document.getElementById('rewardsList');
+                let html = '<div style="display: grid; gap: 15px;">';
+                
+                // Recompensas por niveles completados
+                const allGames = [
+                    { name: 'Ensambla una PC', progress: userData.gameProgress.pcBuildGame },
+                    { name: 'Domina el Teclado', progress: userData.gameProgress.keyboardGame },
+                    { name: 'Componentes de PC', progress: userData.gameProgress.pcComponentsGame }
+                ];
+                
+                allGames.forEach(game => {
+                    html += `
+                        <div style="background: rgba(255,255,255,0.1); border-radius: 10px; padding: 15px;">
+                            <h4 style="color: var(--accent-color); margin-bottom: 10px;">${game.name}</h4>
+                            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    `;
+                    
+                    for (let i = 1; i <= game.progress.maxLevel; i++) {
+                        const isCompleted = game.progress.completedLevels.includes(i);
+                        html += `
+                            <div style="
+                                width: 40px;
+                                height: 40px;
+                                border-radius: 50%;
+                                display: flex;
+                                align-items: center;
+                                justify-content: center;
+                                background: ${isCompleted ? 'var(--success-color)' : 'rgba(255,255,255,0.1)'};
+                                color: white;
+                                font-weight: bold;
+                                border: 2px solid ${isCompleted ? 'var(--success-color)' : 'transparent'};
+                            ">
+                                ${i}
+                            </div>
+                        `;
+                    }
+                    
+                    html += `</div></div>`;
+                });
+                
+                // Recompensas especiales
+                html += `
+                    <div style="background: rgba(255,255,255,0.1); border-radius: 10px; padding: 15px; margin-top: 10px;">
+                        <h4 style="color: var(--accent-color); margin-bottom: 10px;">Logros Especiales</h4>
+                        <div style="display: grid; gap: 10px;">
+                `;
+                
+                rewards.forEach(reward => {
+                    const isUnlocked = userData.unlockedRewards.includes(reward.level);
+                    html += `
+                        <div style="display: flex; align-items: center; gap: 15px; padding: 10px; background: ${isUnlocked ? 'rgba(46,204,113,0.1)' : 'rgba(255,255,255,0.05)'}; border-radius: 8px;">
+                            <i class="${reward.icon}" style="font-size: 24px; color: ${isUnlocked ? 'var(--success-color)' : 'var(--gray-color)'};"></i>
+                            <div style="flex: 1;">
+                                <div style="font-weight: bold; color: ${isUnlocked ? 'white' : 'rgba(255,255,255,0.5)'};">${reward.title}</div>
+                                <div style="font-size: 0.9rem; color: rgba(255,255,255,0.7);">${reward.description}</div>
+                            </div>
+                            <div style="color: ${isUnlocked ? 'var(--success-color)' : 'var(--gray-color)'};">
+                                ${isUnlocked ? '✓ Desbloqueado' : `🔒 Nivel ${reward.level}`}
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                html += `</div></div></div>`;
+                rewardsList.innerHTML = html;
+                
+                rewardsModal.style.display = 'flex';
+                readAloud("Mostrando recompensas");
+            });
+            
+            readAloud("Bienvenido a TechLearn. Plataforma de aprendizaje tecnológico.");
+        });
+    </script>
+</body>
+</html>
